@@ -42,3 +42,13 @@ Ulangi Mapel Ini) dan dapat acakan baru. Percobaan ditandai nomornya; percobaan
 PERTAMA per mapel per hari yang dihitung syarat lulus (field dihitung=true).
 Set harian berikutnya: buat juga pool 40/mapel dengan materi yang sama sampai
 syarat 2-3x lulus (percobaan pertama) terpenuhi.
+
+Syarat ganti materi (final, user 2026-12-12): 2x perfect 20 berturut-turut (percobaan pertama tiap hari) = lulus materi.
+Kalau ada 19, harus 3x lulus (>=19). Contoh: 20 lalu 20 = selesai; 20 lalu 19 = belum, butuh 1x lulus lagi.
+
+## Set 2026-12-13
+Skor percobaan pertama MONK 2026-12-12: PU 18, PK 16, PM 15, BI 20, PPU 20, PBM 18, Literasi Inggris 20.
+Belum ada mapel yang memenuhi syarat selesai materi (2x perfect 20 berturut-turut, atau 3x lulus bila ada 19),
+jadi materi semua mapel dipertahankan sama, soal pool 40/mapel diganti baru untuk set Minggu 13 Des 2026.
+BI/PPU/Inggris punya modal 1x perfect 20; satu perfect 20 lagi pada percobaan pertama berikutnya = materi naik.
+Level tetap L1.
