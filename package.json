@@ -1,0 +1,7 @@
+{
+  "name": "kuis-snbt",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "*"
+  }
+}
