@@ -1248,10 +1248,12 @@ const WO_PLAN = [
     ["Bird-dog", ["2x6/sisi","2x8/sisi","3x8/sisi","3x10/sisi","3x12/sisi"], "Merangkak, luruskan tangan + kaki berlawanan, pinggul jangan goyang.", "bird dog exercise"],
     ["Dead bug", ["2x6/sisi","2x8/sisi","3x8/sisi","3x10/sisi","3x12/sisi"], "Telentang, turunkan tangan + kaki berlawanan pelan, punggung bawah nempel lantai.", "dead bug exercise"],
     ["Plank", ["2x20 dtk","3x30 dtk","3x40 dtk","3x50 dtk","3x60 dtk"], "Siku di lantai, badan lurus kayak papan, perut dikencangkan.", "plank form"] ]},
-  {day:"Selasa", focus:"Istirahat aktif / jalan + mobilitas", ex:[
-    ["Jalan santai", ["15 mnt","20 mnt","25 mnt","30 mnt","30 mnt + tanjakan kalau ada"], "Tempo santai sampai badan hangat. Ini pemulihan.", "walking workout at home"],
-    ["Cat-cow + peregangan punggung", ["2x8","2x10","3x10","3x10","3x12"], "Merangkak, lengkungkan lalu bulatkan punggung pelan mengikuti napas.", "cat cow stretch"],
-    ["Peregangan hip flexor", ["2x20 dtk/sisi","2x30 dtk/sisi","2x30 dtk/sisi","3x30 dtk/sisi","3x40 dtk/sisi"], "Posisi lunge rendah, dorong pinggul pelan ke depan.", "hip flexor stretch"] ]},
+  {day:"Selasa", focus:"Upper body", ex:[
+    ["Push-up (dinding/lutut/penuh)", ["2x8 dinding","3x10 lutut","3x10 penuh","4x12 penuh","4x18 penuh"], "Turun terkontrol 2 detik, dorong kuat.", "push up form"],
+    ["Pike push-up", ["2x5 ke dinding","2x6","3x8","3x10","4x12"], "Pinggul naik membentuk segitiga, turunkan kepala ke arah lantai. Buat bahu.", "pike push up"],
+    ["Superman / prone Y-T-W", ["2x8 superman","2x10","3x8 Y-T-W","3x10 Y-T-W","4x10 Y-T-W"], "Tengkurap, angkat dada + tangan pelan. Buat punggung atas & postur.", "superman exercise back"],
+    ["Inchworm", ["2x4","2x6","3x6","3x8","4x8"], "Dari berdiri, jalan pakai tangan ke posisi plank, jalan balik, berdiri. Pelan aja.", "inchworm exercise"],
+    ["Plank", ["2x20 dtk","3x30 dtk","3x40 dtk","3x50 dtk","3x60 dtk"], "Siku di lantai, badan lurus kayak papan, perut dikencangkan.", "plank form"] ]},
   {day:"Rabu", focus:"Kaki + core", ex:[
     ["Squat / sumo squat", ["2x10 squat","3x12 squat","3x12 sumo","4x15 sumo","4x20 sumo"], "Sumo: kaki lebih lebar, jari kaki keluar, turun tegak.", "sumo squat"],
     ["Reverse lunge", ["2x6/sisi pegangan dinding","2x8/sisi","3x8/sisi","3x10/sisi","4x12/sisi"], "Mundur satu langkah, turunkan lutut belakang, dorong balik. Lutut depan searah jari kaki.", "reverse lunge"],
@@ -1259,22 +1261,29 @@ const WO_PLAN = [
     ["Calf raise", ["2x12","3x15","3x15 satu kaki dibantu dinding","3x12 satu kaki","4x15 satu kaki"], "Jinjit pelan, tahan 1 detik, turun pelan sampai tumit hampir menyentuh lantai.", "calf raise"],
     ["Side plank", ["2x15 dtk/sisi","2x20 dtk/sisi","3x30 dtk/sisi","3x40 dtk/sisi","3x50 dtk/sisi"], "Siku di lantai menyamping, badan lurus. Lutut boleh tekuk di level awal.", "side plank"],
     ["Leg raise / knee tuck telentang", ["2x8 lutut tekuk","2x10","3x10","3x12 kaki lurus","4x15 kaki lurus"], "Telentang, angkat kaki pelan, turunkan tanpa menyentuh lantai. Punggung bawah nempel.", "lying leg raise"] ]},
-  {day:"Kamis", focus:"Istirahat", ex:[
-    ["Istirahat total / jalan ringan", ["seikhlasnya","seikhlasnya","seikhlasnya","seikhlasnya","seikhlasnya"], "Otot dibangun pas istirahat. Tidur + protein cukup itu bagian latihan.", "active recovery stretching"] ]},
+  {day:"Kamis", focus:"Cardio ringan + mobilitas", ex:[
+    ["Marching / jumping jack ringan", ["5x40 dtk marching","6x40 dtk jack ringan","6x45 dtk jack","8x40 dtk jack","8x45 dtk jack"], "Istirahat 20 detik antar ronde. Napas naik tapi masih bisa ngomong pendek. Hari ini ringan, bukan gaspol.", "jumping jacks low impact"],
+    ["Jalan santai / marching di tempat", ["15 mnt","20 mnt","25 mnt","30 mnt","30 mnt"], "Tempo santai sampai badan hangat.", "walking workout at home"],
+    ["Cat-cow + peregangan punggung", ["2x8","2x10","3x10","3x10","3x12"], "Merangkak, lengkungkan lalu bulatkan punggung pelan mengikuti napas.", "cat cow stretch"],
+    ["Peregangan hip flexor", ["2x20 dtk/sisi","2x30 dtk/sisi","2x30 dtk/sisi","3x30 dtk/sisi","3x40 dtk/sisi"], "Posisi lunge rendah, dorong pinggul pelan ke depan.", "hip flexor stretch"],
+    ["Bird-dog", ["2x6/sisi","2x8/sisi","3x8/sisi","3x10/sisi","3x12/sisi"], "Merangkak, luruskan tangan + kaki berlawanan, pinggul jangan goyang.", "bird dog exercise"] ]},
   {day:"Jumat", focus:"Upper body + core", ex:[
     ["Push-up (dinding/lutut/penuh)", ["2x8 dinding","3x10 lutut","3x10 penuh","4x12 penuh","4x18 penuh"], "Turun terkontrol 2 detik, dorong kuat.", "push up form"],
     ["Pike push-up", ["2x5 ke dinding","2x6","3x8","3x10","4x12"], "Pinggul naik membentuk segitiga, turunkan kepala ke arah lantai. Buat bahu.", "pike push up"],
     ["Superman / prone Y-T-W", ["2x8 superman","2x10","3x8 Y-T-W","3x10 Y-T-W","4x10 Y-T-W"], "Tengkurap, angkat dada + tangan pelan. Buat punggung atas & postur.", "superman exercise back"],
-    ["Inchworm", ["2x4","2x6","3x6","3x8","4x8"], "Dari berdiri, jalan pakai tangan ke posisi plank, jalan balik, berdiri. Pelan aja.", "inchworm exercise"],
     ["Mountain climber pelan", ["2x20 dtk","3x30 dtk","3x40 dtk","4x40 dtk","4x50 dtk"], "Posisi plank tangan lurus, tarik lutut bergantian. Pinggul jangan naik-turun.", "mountain climbers"],
-    ["Hollow hold / tuck hold", ["2x15 dtk tuck","2x20 dtk","3x25 dtk","3x35 dtk","3x45 dtk"], "Telentang, angkat bahu + kaki sedikit, punggung bawah nempel lantai.", "hollow body hold"] ]},
-  {day:"Sabtu", focus:"Cardio ringan + kaki", ex:[
+    ["Hollow hold / tuck hold", ["2x15 dtk tuck","2x20 dtk","3x25 dtk","3x35 dtk","3x45 dtk"], "Telentang, angkat bahu + kaki sedikit, punggung bawah nempel lantai.", "hollow body hold"],
+    ["Dead bug", ["2x6/sisi","2x8/sisi","3x8/sisi","3x10/sisi","3x12/sisi"], "Telentang, turunkan tangan + kaki berlawanan pelan, punggung bawah nempel lantai.", "dead bug exercise"] ]},
+  {day:"Sabtu", focus:"Full body + cardio", ex:[
     ["Marching / jumping jack / high knees", ["5x40 dtk marching","6x40 dtk jack ringan","6x45 dtk jack","8x40 dtk high knees","8x45 dtk high knees"], "Istirahat 20 detik antar ronde. Napas naik tapi masih bisa ngomong pendek.", "jumping jacks low impact"],
     ["Skater step / skater hop", ["2x8/sisi step","3x8/sisi step","3x10/sisi hop kecil","3x12/sisi hop","4x15/sisi hop"], "Geser menyamping kayak skater, mendarat lembut. Step tanpa lompat kalau lutut sensitif.", "skater hops"],
-    ["Squat", ["2x10","2x12","3x15","3x18","4x20"], "Penutup kaki, bentuk tetap rapi walau capek.", "bodyweight squat"],
+    ["Squat", ["2x10","2x12","3x15","3x18","4x20"], "Bentuk tetap rapi walau capek.", "bodyweight squat"],
+    ["Push-up dinding / lutut / penuh", ["2x8 dinding","3x8 lutut","3x8 penuh","4x12 penuh","4x15 penuh"], "Badan lurus, siku 45 derajat dari badan.", "push up progression beginner"],
+    ["Glute bridge", ["2x12","3x12","3x15 tahan 2 dtk","3x10 satu kaki","4x12 satu kaki"], "Telentang lutut tekuk, angkat pinggul, remas bokong di atas.", "glute bridge"],
     ["Butt kicks", ["2x30 dtk","3x30 dtk","3x40 dtk","4x40 dtk","4x50 dtk"], "Lari di tempat tumit ke arah bokong, ringan aja.", "butt kicks exercise"] ]},
-  {day:"Minggu", focus:"Istirahat", ex:[
-    ["Istirahat total", ["—","—","—","—","—"], "Minggu depan ulangi. Kalau level ini sudah nyaman beberapa kali, naik level.", "full body stretching routine"] ]},
+  {day:"Minggu", focus:"Rest (1x seminggu)", ex:[
+    ["Istirahat total", ["—","—","—","—","—"], "Satu-satunya hari rest. Otot dibangun pas istirahat. Tidur + protein cukup itu bagian latihan.", "full body stretching routine"],
+    ["Stretching ringan (opsional)", ["10 mnt","10 mnt","12 mnt","12 mnt","15 mnt"], "Opsional aja kalau badan pegal. Pelan, jangan dipaksa.", "active recovery stretching"] ]},
 ];
 /* video tutorial terverifikasi per gerakan: query -> [videoId, judul — channel] */
 const WO_VIDEOS = {
@@ -1402,7 +1411,7 @@ function renderOlahraga(){
     '<div class="wo-levels">' + WO_LEVELS.map(L =>
       '<button class="' + (L.id===lv ? "active" : "") + '" onclick="woSetLevel(' + L.id + ')">L' + L.id + '</button>').join("") + '</div>' +
     '<p style="margin:0"><strong>' + WO_LEVELS[lv-1].name + '</strong> — ' + esc(WO_LEVELS[lv-1].desc) + '</p>' +
-    '<p class="small muted" style="margin:6px 0 0">Sesi selesai di level ini: <strong>' + cnt + '</strong>. Petunjuk naik level: selesaikan ±6 sesi dengan nyaman (kira-kira 2 minggu) dan gerakan terasa enteng, baru naik. Nyeri tajam = turun level / istirahat.</p></div>' + naik;
+    '<p class="small muted" style="margin:6px 0 0">Sesi selesai di level ini: <strong>' + cnt + '</strong>. Petunjuk naik level: selesaikan ±6 sesi dengan nyaman (kira-kira 1 minggu) dan gerakan terasa enteng, baru naik. Nyeri tajam = turun level / istirahat.</p></div>' + naik;
   document.getElementById("wo-today").innerHTML =
     '<div class="card">' +
     '<p class="sp-label">Hari ini — ' + WO_PLAN[t].day + ' · ' + WO_LEVELS[lv-1].name + '</p>' +
