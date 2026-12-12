@@ -88,6 +88,7 @@ button.btn.wauto{width:auto;display:inline-block;padding:10px 16px;min-height:44
 .passage{background:#F3EDDF;border:1px solid var(--line);border-radius:8px;padding:14px 15px;margin-bottom:14px;font-size:15.5px;line-height:1.62}
 .passage .ptitle{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .qmeta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.qtimer{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .qtext{font-size:18.5px;font-weight:600;line-height:1.5;margin:0 0 16px;white-space:pre-line}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:15px 14px;margin-bottom:9px;background:var(--card);border:1px solid var(--line2);border-radius:10px;font-family:var(--sans);font-size:16.5px;line-height:1.45;cursor:pointer;min-height:56px;color:var(--ink);transition:border-color .15s ease,background .15s ease}
 .opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:7px;border:1.5px solid var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14.5px;margin-top:1px;transition:background .15s ease,border-color .15s ease,color .15s ease}
@@ -205,7 +206,7 @@ input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 
 
   <section id="view-quiz" class="view">
     <div class="card">
-      <div class="qmeta"><span id="q-subj"></span><span id="q-count"></span></div>
+      <div class="qmeta"><span id="q-subj"></span><span class="qtimer" id="q-timer" title="Waktu pengerjaan">⏱ 0:00</span><span id="q-count"></span></div>
       <div id="q-passage"></div>
       <p class="qtext" id="q-text"></p>
       <div id="q-opts"></div>
@@ -351,7 +352,7 @@ let curSetId = null, curSid = null, curIdx = 0;
 function loadJSON(k, dflt){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; }catch(e){ return dflt; } }
 function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function todayStr(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-function blankItem(){ return {answers:{}, submitted:false, score:null, qsel:null, qopts:null, attemptNo:null}; }
+function blankItem(){ return {answers:{}, submitted:false, score:null, qsel:null, qopts:null, attemptNo:null, elapsedSec:0, durationSec:null}; }
 
 /* Progress store v2: {day, items: {"<setId>:<subjectId>": {answers, submitted, score}}}
    DAILY RESET: when the calendar day changes, every UNSUBMITTED item is
@@ -449,6 +450,7 @@ function toast(msg){ const t = document.getElementById("toast"); t.textContent =
 function backFromFlow(){ const st = curSetId ? findSet(curSetId) : null; go(st && st.status === "archive" ? "history" : "home"); }
 
 function go(view){
+  if(view !== "quiz") pauseQuizTimer();
   applyDailyReset(store);
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-"+view).classList.add("active");
@@ -533,6 +535,60 @@ function renderResources(s){
 }
 
 /* ---------------- QUIZ ---------------- */
+/* Timer pengerjaan: langsung jalan begitu soal dibuka (tanpa tombol
+   mulai), pause saat keluar halaman kuis / tab disembunyikan, lanjut
+   saat kembali. Akumulasi detik disimpan di progress item (elapsedSec)
+   supaya tidak hilang saat pindah halaman / reload. */
+let qtimerInt = null, qtimerStart = null, qtimerKey = null;
+function fmtClock(sec){
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), d = sec % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(d).padStart(2, "0");
+}
+function fmtDur(sec){
+  if(sec == null || !isFinite(sec)) return null;
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), d = sec % 60;
+  if(h) return h + " jam " + m + " menit " + d + " detik";
+  if(m) return m + " menit " + d + " detik";
+  return d + " detik";
+}
+function quizElapsedSec(){
+  const p = prog();
+  let sec = p.elapsedSec || 0;
+  if(qtimerStart && qtimerKey === curSetId + ":" + curSid)
+    sec += (Date.now() - qtimerStart) / 1000;
+  return sec;
+}
+function paintQuizTimer(){
+  const el = document.getElementById("q-timer");
+  if(el) el.textContent = "⏱ " + fmtClock(quizElapsedSec());
+}
+function startQuizTimer(){
+  const p = prog();
+  if(p.submitted) return;
+  qtimerKey = curSetId + ":" + curSid;
+  if(!qtimerStart) qtimerStart = Date.now();
+  if(!qtimerInt) qtimerInt = setInterval(paintQuizTimer, 500);
+  paintQuizTimer();
+}
+function pauseQuizTimer(){
+  if(qtimerStart && qtimerKey){
+    const cut = qtimerKey.lastIndexOf(":");
+    const item = progOf(qtimerKey.slice(0, cut), qtimerKey.slice(cut + 1));
+    if(!item.submitted){
+      item.elapsedSec = (item.elapsedSec || 0) + (Date.now() - qtimerStart) / 1000;
+      saveStore();
+    }
+  }
+  qtimerStart = null; qtimerKey = null;
+  if(qtimerInt){ clearInterval(qtimerInt); qtimerInt = null; }
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden) pauseQuizTimer();
+  else if(document.getElementById("view-quiz").classList.contains("active")) startQuizTimer();
+});
+
 function startQuiz(){
   const p = prog();
   const qs = curQuestions();
@@ -541,12 +597,14 @@ function startQuiz(){
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-quiz").classList.add("active");
   window.scrollTo(0,0);
+  startQuizTimer();
   renderQuestion();
 }
 
 function renderQuestion(){
   const s = subj(curSid), qs = curQuestions(), q = qs[curIdx], p = prog();
   document.getElementById("q-subj").textContent = s.name + " — " + s.full;
+  paintQuizTimer();
   document.getElementById("q-count").textContent = "Soal " + (curIdx+1) + " dari " + qs.length + " • Terjawab " + Object.keys(p.answers).length + "/" + qs.length;
   const pw = document.getElementById("q-passage");
   if(q.passage){
@@ -590,13 +648,15 @@ function submitSubject(){
     ? "Masih ada " + unanswered + " soal belum dijawab. Kumpulkan tetap? Soal kosong dihitung salah."
     : "Kumpulkan " + s.name + " sekarang? Skor langsung keluar dan masuk Riwayat.";
   if(!confirm(msg)) return;
+  const durationSec = Math.round(quizElapsedSec());
+  pauseQuizTimer();
   let score = 0;
   qs.forEach(q => { if(p.answers[q.n] === q.answer) score++; });
   const attemptNo = historyLog.filter(h => h.setId === curSetId && h.sid === s.id).length + 1;
-  p.submitted = true; p.score = score; p.attemptNo = attemptNo; saveStore();
+  p.submitted = true; p.score = score; p.attemptNo = attemptNo; p.durationSec = durationSec; p.elapsedSec = durationSec; saveStore();
   historyLog.push({ setId: curSetId, setLabel: findSet(curSetId).label, date: findSet(curSetId).date, sid: s.id, name: s.name,
                     score: score, total: qs.length, passed: score >= PASS_BAR, ts: Date.now(),
-                    attempt: attemptNo, counted: attemptNo === 1 });
+                    attempt: attemptNo, counted: attemptNo === 1, durationSec: durationSec });
   saveJSON(LS_HISTORY, historyLog);
   syncScores();
   showResult();
@@ -617,6 +677,9 @@ function showResult(){
       : "Ambang lulus 19/20. Materinya tetap sama — baca pembahasannya, lalu ulangi, soalnya diacak lagi dari bank soal.") +
     (p.attemptNo > 1
       ? " Ini percobaan ke-" + p.attemptNo + "; yang dihitung syarat lulus adalah percobaan pertama hari ini."
+      : "") +
+    (fmtDur(p.durationSec != null ? p.durationSec : p.elapsedSec)
+      ? " Waktu pengerjaan: " + fmtDur(p.durationSec != null ? p.durationSec : p.elapsedSec) + "."
       : "");
   window.scrollTo(0,0);
 }
@@ -669,9 +732,10 @@ function histDayDetail(st){
   const attempts = {};
   historyLog.forEach(h => {
     if(h.setId !== st.id) return;
-    if(!attempts[h.sid]) attempts[h.sid] = {count:0, best:null};
+    if(!attempts[h.sid]) attempts[h.sid] = {count:0, best:null, lastDur:null};
     attempts[h.sid].count++;
     if(attempts[h.sid].best == null || h.score > attempts[h.sid].best) attempts[h.sid].best = h.score;
+    if(h.durationSec != null) attempts[h.sid].lastDur = h.durationSec;
   });
   return '<div class="hist-detail">' + st.subjects.map(sub => {
     const p = progOf(st.id, sub.id);
@@ -679,13 +743,15 @@ function histDayDetail(st){
     let status, badge;
     if(p.submitted){
       badge = p.score >= PASS_BAR ? '<span class="badge lulus">LULUS</span>' : '<span class="badge belum">BELUM LULUS</span>';
+      const dur = fmtDur(p.durationSec != null ? p.durationSec : (a ? a.lastDur : null));
       status = 'Skor <span class="hist-score">' + p.score + '/20</span> ' + badge +
-        '<div class="small muted">Ketuk untuk hasil &amp; pembahasan' +
+        '<div class="small muted">' + (dur ? 'Waktu ' + dur + ' • ' : '') + 'Ketuk untuk hasil &amp; pembahasan' +
         (a && a.count > 1 ? ' • ' + a.count + 'x percobaan, terbaik ' + a.best + '/20' : '') + '</div>';
     } else if(a){
       badge = a.best >= PASS_BAR ? '<span class="badge lulus">LULUS</span>' : '<span class="badge belum">BELUM LULUS</span>';
+      const durB = fmtDur(a.lastDur);
       status = 'Skor terbaik <span class="hist-score">' + a.best + '/20</span> ' + badge +
-        '<div class="small muted">' + a.count + 'x percobaan • ketuk untuk buka materi &amp; soal</div>';
+        '<div class="small muted">' + a.count + 'x percobaan' + (durB ? ' • waktu terakhir ' + durB : '') + ' • ketuk untuk buka materi &amp; soal</div>';
     } else if(Object.keys(p.answers).length){
       status = '<span class="badge proses">SEDANG DIKERJAKAN</span>' +
         '<div class="small muted">Terjawab ' + Object.keys(p.answers).length + '/20 • ketuk untuk lanjut</div>';
@@ -1576,7 +1642,8 @@ function syncAttemptOf(h){
            sid: h.sid || null, skor: h.score, total: h.total || 20,
            lulus: !!h.passed, waktu: h.ts ? new Date(h.ts).toISOString() : null, ts: h.ts || 0,
            percobaan: h.attempt || null,
-           dihitung: h.counted != null ? !!h.counted : (h.attempt ? h.attempt === 1 : null) };
+           dihitung: h.counted != null ? !!h.counted : (h.attempt ? h.attempt === 1 : null),
+           durasiDetik: typeof h.durationSec === "number" ? Math.round(h.durationSec) : null };
 }
 function syncLocalAttempts(){
   const counters = {};
@@ -1601,7 +1668,8 @@ function syncLocalAttempts(){
                  mapel: sub ? sub.name : sid, sid: sid, skor: it.score,
                  total: sub ? Math.min(QUIZ_COUNT, sub.questions.length) : 20,
                  lulus: it.score >= PASS_BAR, waktu: null, ts: 0,
-                 percobaan: it.attemptNo || 1, dihitung: !it.attemptNo || it.attemptNo === 1 });
+                 percobaan: it.attemptNo || 1, dihitung: !it.attemptNo || it.attemptNo === 1,
+                 durasiDetik: typeof it.durationSec === "number" ? Math.round(it.durationSec) : null });
     });
   }catch(e){}
   return out;
