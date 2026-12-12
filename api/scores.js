@@ -47,6 +47,8 @@ function cleanAttempt(a, userId, nama) {
     ts: typeof a.ts === "number" ? a.ts : 0,
     percobaan: typeof a.percobaan === "number" ? a.percobaan : null,
     dihitung: typeof a.dihitung === "boolean" ? a.dihitung : null,
+    durasiDetik: typeof a.durasiDetik === "number" && isFinite(a.durasiDetik)
+      ? Math.max(0, Math.min(86400, Math.round(a.durasiDetik))) : null,
   };
 }
 
