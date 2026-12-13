@@ -58,3 +58,11 @@ Pembahasan tiap soal WAJIB ada field `trik`: cara cepat 1-2 kalimat spesifik per
 (mis. faktorisasi kuadrat: cari dua angka kali=belakang, tambah=tengah), ditampilkan di
 halaman review/pembahasan dengan label "⚡ Trik cepat:" (soal benar maupun salah).
 Set 13 Des 2026 sudah dilengkapi trik untuk 280 soal (40x7 mapel); set berikutnya wajib sama.
+
+## Set 2026-12-14
+Skor percobaan pertama MONK 2026-12-13: PU 15, PM 17, BI 20, PPU 19, PBM 17, Literasi Inggris 20 (PK belum dikerjakan).
+BI: 20 (12 Des) lalu 20 (13 Des) = 2x perfect berturut-turut, materi SELESAI dan naik: kalimat utama/penjelas, kata rujukan, sebab-akibat dalam teks.
+Literasi Inggris: 20 lalu 20 = materi SELESAI dan naik: pronoun reference (he/she/it/they), sequence words (first/then/finally), because/so.
+PPU: 20 lalu 19 = belum selesai (ada 19), butuh 1x lulus lagi (>=19) untuk naik; materi dipertahankan.
+PU/PK/PM/PBM belum lulus, materi dipertahankan. Soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal.
+Level tetap L1.
