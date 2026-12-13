@@ -52,3 +52,9 @@ Belum ada mapel yang memenuhi syarat selesai materi (2x perfect 20 berturut-turu
 jadi materi semua mapel dipertahankan sama, soal pool 40/mapel diganti baru untuk set Minggu 13 Des 2026.
 BI/PPU/Inggris punya modal 1x perfect 20; satu perfect 20 lagi pada percobaan pertama berikutnya = materi naik.
 Level tetap L1.
+
+## Trik cepat (user, 2026-12-13)
+Pembahasan tiap soal WAJIB ada field `trik`: cara cepat 1-2 kalimat spesifik per soal/tipe
+(mis. faktorisasi kuadrat: cari dua angka kali=belakang, tambah=tengah), ditampilkan di
+halaman review/pembahasan dengan label "⚡ Trik cepat:" (soal benar maupun salah).
+Set 13 Des 2026 sudah dilengkapi trik untuk 280 soal (40x7 mapel); set berikutnya wajib sama.
