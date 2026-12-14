@@ -59,6 +59,18 @@ Pembahasan tiap soal WAJIB ada field `trik`: cara cepat 1-2 kalimat spesifik per
 halaman review/pembahasan dengan label "⚡ Trik cepat:" (soal benar maupun salah).
 Set 13 Des 2026 sudah dilengkapi trik untuk 280 soal (40x7 mapel); set berikutnya wajib sama.
 
+## Pengecoh menjebak (user, 2026-12-14)
+Opsi pengecoh WAJIB masuk akal dan sekelas dengan jawaban benar, tidak boleh ketebak
+atau tidak nyambung (contoh keluhan user: lawan kata "kuat" opsinya "lemah, senang, cermat").
+Sinonim/antonim: sinonim dekat, antonim parsial, kata mirip bunyi/ejaan, kata sekelas makna.
+Hitungan: hasil salah hitung yang umum (lupa satu langkah, salah tanda/urutan operasi,
+berhenti di langkah tengah, selisih kecil dari jawaban). Bacaan: detail teks yang benar tapi
+bukan yang ditanyakan, sebab-akibat tertukar, rujukan ke kata lain di teks.
+PBM: varian ejaan/kata baku yang salahnya halus. Tetap tepat satu jawaban benar yang jelas;
+panjang/format opsi sekelas, jawaban benar jangan menonjol. Aturan ini juga sudah masuk
+instruksi cron kuis-snbt-daily. Set 14 Des 2026 pengecohnya diperbaiki retroaktif (280 soal,
+soal/jawaban benar/materi tidak berubah).
+
 ## Set 2026-12-14
 Skor percobaan pertama MONK 2026-12-13: PU 15, PM 17, BI 20, PPU 19, PBM 17, Literasi Inggris 20 (PK belum dikerjakan).
 BI: 20 (12 Des) lalu 20 (13 Des) = 2x perfect berturut-turut, materi SELESAI dan naik: kalimat utama/penjelas, kata rujukan, sebab-akibat dalam teks.
