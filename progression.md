@@ -78,3 +78,11 @@ Literasi Inggris: 20 lalu 20 = materi SELESAI dan naik: pronoun reference (he/sh
 PPU: 20 lalu 19 = belum selesai (ada 19), butuh 1x lulus lagi (>=19) untuk naik; materi dipertahankan.
 PU/PK/PM/PBM belum lulus, materi dipertahankan. Soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal.
 Level tetap L1.
+
+## Set 2026-12-15
+Skor percobaan pertama MONK 2026-12-14: BI 20, PPU 19, Literasi Inggris 20 (PU/PK/PM/PBM belum dikerjakan hari itu).
+PPU: 20 (12 Des) lalu 19 (13 Des) lalu 19 (14 Des) = 3x lulus dengan 19 di rangkaian, materi SELESAI dan naik: makna kata dalam konteks/polisemi, denotasi-konotasi, kata umum-khusus, sinonim bernuansa, antonim bertingkat/berpasangan.
+BI: 20 pada materi baru (14 Des), modal 1x perfect; satu perfect 20 lagi berturut-turut = materi naik, kalau 19 butuh total 3x lulus. Materi dipertahankan.
+Literasi Inggris: sama, 20 pada materi baru, materi dipertahankan.
+PU/PK/PM/PBM belum lulus/belum dikerjakan, materi dipertahankan. Soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas.
+Level tetap L1.
