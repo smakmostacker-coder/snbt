@@ -102,3 +102,9 @@ State progres tidak direset: materi BI yang sedang jalan sudah naik setelah 20+2
 skor 20 lagi pada 14 Des = modal 1x perfect di materi ini; satu perfect 20 lagi berturut-turut
 = materi selesai/naik, kalau ada 19 butuh total 3x lulus. Set 15 Des 2026 tidak diganti soalnya,
 hanya labelnya; penyesuaian konteks Saintek/Soshum berlaku mulai set harian berikutnya.
+
+## Set 2026-12-16
+Skor percobaan pertama MONK terakhir masih 2026-12-14: BI/Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan pada set 2026-12-15 saat set 16 Des dibuat (cek /api/scores 2026-12-16 pagi), dan PU/PK/PM/PBM belum lulus.
+Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas.
+Literasi Ilmu Pengetahuan mulai konteks bacaan Saintek + Soshum (fotosintesis, siklus air, mangrove, vaksin, inflasi, jalur rempah, urbanisasi, panel surya) dengan keterampilan yang sama (kalimat utama, rujukan, sebab-akibat, simpulan, makna kata konteks); progres tidak di-reset (modal 1x perfect 20 dari 14 Des).
+PPU materi baru (polisemi/denotasi-konotasi/kata umum-khusus/sinonim bernuansa/antonim bertingkat) dipertahankan karena belum ada percobaan 15 Des. Level tetap L1.
