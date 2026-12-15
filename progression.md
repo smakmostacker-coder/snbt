@@ -86,3 +86,19 @@ BI: 20 pada materi baru (14 Des), modal 1x perfect; satu perfect 20 lagi berturu
 Literasi Inggris: sama, 20 pada materi baru, materi dipertahankan.
 PU/PK/PM/PBM belum lulus/belum dikerjakan, materi dipertahankan. Soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas.
 Level tetap L1.
+
+## Perubahan subtes SNBT 2027 (diumumkan 2026-12-15)
+Literasi dalam Bahasa Indonesia (LBI/BI) DIGANTI menjadi **Literasi Ilmu Pengetahuan**
+(30 soal di ujian aslinya; konteks bacaan Saintek + Soshum, bukan bacaan personal).
+User menyebutnya "literasi pengetahuan umum", nama resmi menurut laporan: Literasi Ilmu Pengetahuan.
+Di Kuis SNBT label tampilannya sudah diganti jadi "Literasi Ilmu Pengetahuan" (2026-12-15),
+TAPI id internal subjek tetap `bi` dan kunci progress tetap `<setId>:bi`, jadi skor/riwayat lama
+tetap nyambung. Catatan sinkronisasi: attempt lama tercatat mapel="BI", attempt baru
+mapel="Literasi Ilmu Pengetahuan", sid selalu "bi" — baca skor pakai sid, jangan cuma nama mapel.
+Materi & soal ke depan untuk subjek ini: konteks bacaan Saintek + Soshum (sains/teknologi dan
+sosial-humaniora), tetap level pemula L1 dari nol, aturan sama: pool 40 soal, 20 keluar acak
+tiap percobaan, lulus 19/20, trik cepat wajib di tiap pembahasan, pengecoh menjebak sekelas.
+State progres tidak direset: materi BI yang sedang jalan sudah naik setelah 20+20 (12-13 Des),
+skor 20 lagi pada 14 Des = modal 1x perfect di materi ini; satu perfect 20 lagi berturut-turut
+= materi selesai/naik, kalau ada 19 butuh total 3x lulus. Set 15 Des 2026 tidak diganti soalnya,
+hanya labelnya; penyesuaian konteks Saintek/Soshum berlaku mulai set harian berikutnya.
