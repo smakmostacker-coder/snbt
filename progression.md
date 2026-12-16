@@ -108,3 +108,8 @@ Skor percobaan pertama MONK terakhir masih 2026-12-14: BI/Literasi Ilmu Pengetah
 Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas.
 Literasi Ilmu Pengetahuan mulai konteks bacaan Saintek + Soshum (fotosintesis, siklus air, mangrove, vaksin, inflasi, jalur rempah, urbanisasi, panel surya) dengan keterampilan yang sama (kalimat utama, rujukan, sebab-akibat, simpulan, makna kata konteks); progres tidak di-reset (modal 1x perfect 20 dari 14 Des).
 PPU materi baru (polisemi/denotasi-konotasi/kata umum-khusus/sinonim bernuansa/antonim bertingkat) dipertahankan karena belum ada percobaan 15 Des. Level tetap L1.
+
+## Set 2026-12-17
+Skor percobaan pertama MONK terakhir masih 2026-12-14: Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan pada set 2026-12-15 maupun 2026-12-16 saat set 17 Des dibuat (cek /api/scores 2026-12-17 pagi), PU/PK/PM/PBM belum lulus.
+Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas, distribusi jawaban 8 per huruf per mapel.
+Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (gerhana, tanah longsor, bakteri baik, gempa, koperasi, bahasa daerah, migrasi burung, perpustakaan digital); progres tidak di-reset (modal 1x perfect 20 dari 14 Des; Inggris juga modal 1x perfect; PPU materi baru belum ada percobaan). Level tetap L1.
