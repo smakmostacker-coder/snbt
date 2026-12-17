@@ -113,3 +113,8 @@ PPU materi baru (polisemi/denotasi-konotasi/kata umum-khusus/sinonim bernuansa/a
 Skor percobaan pertama MONK terakhir masih 2026-12-14: Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan pada set 2026-12-15 maupun 2026-12-16 saat set 17 Des dibuat (cek /api/scores 2026-12-17 pagi), PU/PK/PM/PBM belum lulus.
 Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas, distribusi jawaban 8 per huruf per mapel.
 Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (gerhana, tanah longsor, bakteri baik, gempa, koperasi, bahasa daerah, migrasi burung, perpustakaan digital); progres tidak di-reset (modal 1x perfect 20 dari 14 Des; Inggris juga modal 1x perfect; PPU materi baru belum ada percobaan). Level tetap L1.
+
+## Set 2026-12-18
+Skor percobaan pertama MONK terakhir masih 2026-12-14: Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan pada set 2026-12-15, 16, maupun 17 saat set 18 Des dibuat (cek /api/scores 2026-12-18 pagi), PU/PK/PM/PBM belum lulus.
+Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas, distribusi jawaban 8 per huruf per mapel.
+Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (lebah penyerbuk, bendungan, terumbu karang, cuaca vs iklim, pasar malam UMKM, gotong royong, museum, bank sampah); progres tidak di-reset (modal 1x perfect 20 dari 14 Des; Inggris juga modal 1x perfect; PPU materi baru belum ada percobaan). Level tetap L1.
