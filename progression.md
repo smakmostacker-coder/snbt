@@ -133,3 +133,8 @@ Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (pasang surut, rantai m
 Skor percobaan pertama MONK terakhir masih 2026-12-14: Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan pada set 2026-12-15, 16, 17, 18, 19, maupun 20 saat set 21 Des dibuat (cek /api/scores 2026-12-21 pagi), PU/PK/PM/PBM belum lulus.
 Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas, distribusi jawaban 8 per huruf per mapel.
 Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (siklus batuan, radar cuaca, biogas, tambak garam, arsip sejarah, pasar tradisional, bahasa isyarat, perpustakaan keliling); progres tidak di-reset (modal 1x perfect 20 dari 14 Des; Inggris juga modal 1x perfect; PPU materi baru belum ada percobaan). Level tetap L1.
+
+## Set 2026-12-22
+Skor percobaan pertama MONK terakhir masih 2026-12-14: Literasi Ilmu Pengetahuan 20, PPU 19, Literasi Inggris 20; belum ada percobaan MONK pada set 2026-12-15 s.d. 21 saat set 22 Des dibuat (cek /api/scores 2026-12-22 pagi). Ada satu percobaan anonim (tanpa nama) PU 12 pada set 2026-12-21, tidak lulus. PU/PK/PM/PBM belum lulus.
+Semua materi dipertahankan, soal pool 40/mapel diganti baru semua, trik cepat wajib di 280 soal, pengecoh menjebak sekelas, distribusi jawaban 8 per huruf per mapel.
+Literasi Ilmu Pengetahuan tetap konteks Saintek + Soshum (fotosintesis, gempa/sesar, mangrove, panel surya, koperasi, bank sampah, urbanisasi, posyandu); progres tidak di-reset (modal 1x perfect 20 dari 14 Des; Inggris juga modal 1x perfect; PPU materi baru belum ada percobaan MONK). Level tetap L1.
